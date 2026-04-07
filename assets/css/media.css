@@ -1,0 +1,41 @@
+html {
+  --refRes: 1900;
+  font-size: calc(100vw / var(--refRes) * 10);
+}
+@media (max-width: 530px) {
+  html {
+    --refRes: 480;
+  }
+}
+
+@media (max-width: 530px) {
+  .container {
+    width: 48rem;
+    padding: 0 1.5rem;
+  }
+  .header {
+    font-size: 1.2rem;
+  }
+  .buttons {
+    gap: 0.5rem;
+  }
+  .top-news {
+    flex-direction: column;
+    height: 46rem;
+  }
+  .top-news img {
+    height: auto;
+    width: 100%;
+  }
+  .button-read {
+    font-size: 1.4rem;
+    padding: 0 1rem;
+    height: 4rem;
+  }
+  .button a {
+    width: 23rem;
+  }
+  .footer {
+    font-size: 1.4rem;
+  }
+}/*# sourceMappingURL=media.css.map */

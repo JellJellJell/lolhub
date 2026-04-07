@@ -1,0 +1,54 @@
+@use "sass:math";
+
+html {
+  // --refRes можно менять в зависимости от макетов в Figma
+  // можно добавлять запросы и убирать не нужные
+  --refRes: 1900;
+  font-size: calc(100vw / var(--refRes) * 10);
+
+  @media (max-width: 530px) {
+    --refRes: 480;
+  }
+}
+@function rem($pixels) {
+    @return math.div($pixels, 10) + rem;
+  }
+
+@media (max-width:530px){
+    .container{
+        width: rem(480);
+        padding: 0 rem(15);
+    }
+
+    .header{
+        font-size: rem(12);
+    }
+
+    .buttons{
+        gap: rem(5);
+    }
+
+    .top-news{
+        flex-direction: column;
+        height: rem(460);
+    }
+
+    .top-news img{
+        height: auto;
+        width: 100%;
+    }
+
+    .button-read{
+        font-size: rem(14);
+        padding: 0 rem(10);
+        height: rem(40);
+    }
+
+    .button a{
+        width: rem(230);
+    }
+
+    .footer{
+        font-size: rem(14);
+    }
+}

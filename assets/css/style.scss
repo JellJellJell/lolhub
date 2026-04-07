@@ -1,0 +1,339 @@
+@use "sass:math";
+
+@font-face { 
+    font-family: 'Oswald'; 
+    src: url('../fonts/Oswald.ttf'); 
+}
+
+html {
+  --refRes: 1900;
+  font-size: calc(100vw / var(--refRes) * 10);
+
+  @media (max-width: 530px) {
+    --refRes: 390;
+  }
+}
+@function rem($pixels) {
+    @return math.div($pixels, 10) + rem;
+  }
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  font-family: "Osward", sans-serif;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+}
+
+a:hover{
+  transform: translateY(rem(-2));
+  transition: all 0.1s ease-in;
+}
+
+.buttons a:hover{
+  transition: all 0.1s ease-in;
+  background-color: rgba(97, 181, 0, 1);
+  color: rgb(218, 255, 175);
+}
+
+.regForm button:hover, .createNews button:hover, .submitCommentForm button:hover{
+  transition: all 0.1s ease-in;
+  background-color: rgb(54, 54, 54);
+  color: rgb(218, 255, 175);
+  cursor: pointer;
+}
+
+.regForm{
+  margin-top: rem(50);
+  width: 100%;
+  border-radius: rem(15);
+  display: flex;
+  flex-direction: column;
+  gap: rem(40);
+  background-color: rgba(107, 180, 23, 1);
+  background-image: url(../img/zebra.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: rem(20);
+}
+
+.createNewsForm{
+  margin-top: rem(50);
+  width: 100%;
+  border-radius: rem(15);
+  display: flex;
+  flex-direction: column;
+  gap: rem(40);
+  background-color: rgba(217, 217, 217, 1);
+  padding: rem(20);
+}
+
+textarea{
+  resize: none;
+}
+
+.links-in-profile{
+  color: rgba(136, 255, 0, 1);
+  font-size: rem(20);
+  transform: translateY(rem(-2));
+  transition: all 0.1s ease-in;
+}
+
+.links{
+  display: flex;
+  align-items: center;
+  gap: rem(15);
+  position: absolute;
+  top: rem(15);
+  right: rem(15);
+}
+
+.links-in-profile:hover{
+  transform: translateY(rem(-4));
+  transition: all 0.1s ease-in;
+  cursor: pointer;
+}
+
+.regForm h2{
+  font-size: rem(32);
+}
+
+.input-container{
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+  font-size: rem(24);
+  font-weight: 500;
+}
+
+.input-container input, .input-container select, .submitCommentForm input{
+  background-color: rgba(237, 237, 237, 1);
+  border: rem(1) solid rgba(136, 255, 0, 1);
+  border-radius: rem(15);
+  height: rem(52);
+  padding: rem(15);
+}
+
+.input-container textarea{
+  background-color: rgba(237, 237, 237, 1);
+  border: rem(1) solid rgba(136, 255, 0, 1);
+  border-radius: rem(15);
+  padding: rem(15);
+}
+
+.input-container input::placeholder, .input-container textarea::placeholder, .input-container select::placeholder, .submitCommentForm input{
+  font-weight: 600;
+}
+
+.submitCommentForm{
+  display: flex;
+  align-items: center;
+  gap: rem(15);
+  padding: rem(15) 0;
+}
+
+.width{
+  width: rem(400);
+}
+
+.regForm button, .createNewsForm button, .submitCommentForm button{
+  transition: all 0.1s ease-in;
+  font-weight: 600;
+}
+
+.header input:hover, .input-container input:hover, .submitCommentForm input:hover{
+  transition: all 0.1s ease-in;
+  border: rem(1) solid rgba(97, 181, 0, 1);
+}
+
+.createNews:hover, .footer a:hover{
+  transition: all 0.1s ease-in;
+  color: rgba(97, 181, 0, 1);
+}
+
+.container{
+  width: rem(1500);
+  margin: 0 auto;
+}
+
+footer{
+  background-color: rgba(226, 226, 226, 1);
+}
+
+.footer{
+  display: flex;
+  align-items: center;
+  padding: rem(25) 0;
+  margin-top: rem(50);
+  justify-content: space-between;
+  font-size: rem(24);
+}
+
+.left{
+  display: flex;
+  gap: rem(35);
+  align-items: center;
+}
+
+a{
+  color: black;
+  transition: all 0.2s ease-in;
+  font-weight: 500;
+}
+
+.header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: rem(15) 0;
+  font-size: rem(18);
+}
+
+.header h2{
+  font-size: rem(32);
+}
+
+.header h2:hover{
+  transition: all 0.1s ease-in;
+  color: rgba(97, 181, 0, 1);
+}
+
+.header input{
+  background-color: rgba(237, 237, 237, 1);
+  border: rem(1) solid rgba(136, 255, 0, 1);
+  border-radius: rem(15);
+  width: rem(312);
+  height: rem(42);
+  padding: rem(15);
+}
+
+.header input::placeholder{
+  font-weight: 600;
+}
+
+.header span{
+  color: rgba(136, 255, 0, 1);
+}
+
+header{
+  box-shadow: rem(5) rem(4) rem(25) rgba(0, 0, 0, 0.25);
+}
+
+.buttons{
+  display: flex;
+  align-items: center;
+  gap: rem(20);
+}
+
+.buttons a, .regForm button, .button-read, .createNewsForm button, .submitCommentForm button{
+  height: rem(52);
+  border-radius: rem(15);
+  background-color: rgb(187, 187, 187);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 rem(15);
+}
+
+section{
+  margin-top: rem(50);
+}
+
+.top-news{
+  background-color: rgba(107, 180, 23, 1);
+  background-image: url(../img/zebra.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  padding: rem(20);
+  display: flex;
+  align-items: center;
+  gap: rem(20);
+  justify-content: space-between;
+  border-radius: rem(15);
+  height: rem(350);
+}
+
+.main-news{
+  background-color: rgba(107, 180, 23, 1);
+  padding: rem(20);
+  display: flex;
+  align-items: center;
+  gap: rem(20);
+  justify-content: space-between;
+  border-radius: rem(15);
+  height: rem(350);
+}
+
+.top-news img{
+  // width: rem(700);
+  height: 100%;
+}
+
+.right-content{
+  background-color: rgba(241, 241, 241, 1);
+  display: flex;
+  flex-direction: column;
+  padding: rem(20);
+  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  border-radius: rem(15);
+  font-size: rem(24);
+}
+
+.right-content-about{
+  background-color: rgba(241, 241, 241, 1);
+  display: flex;
+  flex-direction: column;
+  padding: rem(20);
+  height: 100%;
+  width: 100%;
+  border-radius: rem(15);
+  font-size: rem(24);
+}
+
+.button{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.button a{
+  width: rem(300);
+}
+
+h2{
+  font-size: rem(24);
+  margin-bottom: rem(20);
+}
+
+.wrap-for-news{
+  display: flex;
+  flex-direction: column;
+  gap: rem(20);
+}
+
+.news{
+  border-radius: rem(15);
+  background-color: rgba(241, 241, 241, 1);
+  display: flex;
+  flex-direction: column;
+  gap: rem(10);
+  position: relative;
+  padding: rem(15);
+  font-size: rem(20);
+}
+
+.date-upload{
+  position: absolute;
+  right: rem(15);
+  bottom: rem(15);
+}
+
